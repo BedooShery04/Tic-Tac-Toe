@@ -1,0 +1,366 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.select-player,
+.game-message {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.select-player .selection {
+    background: linear-gradient(to right, #141e30, #243b55);
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.select-player .selection h2 {
+    color: #fff;
+    margin-bottom: 20px;
+}
+
+.select-player .selection .options {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+.select-player .selection .option {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(to right, #f05305, #c68721);
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.select-player .selection .option:hover {
+    transform: scale(1.1);
+}
+
+.select-player .selection .option i {
+    font-size: 40px;
+    background: linear-gradient(to right, #141e30, #243b55);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-transform: capitalize;
+    background: linear-gradient(to right, #141e30, #243b55);
+    width: 100%;
+    height: 100vh;
+}
+
+.container h1 {
+    font-size: 45px;
+    background: linear-gradient(to right, #f05305, #c68721);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 20px;
+}
+
+.container .xoContainer {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 50px;
+}
+
+.container .xoContainer .cell {
+    width: 100px;
+    height: 100px;
+    background: linear-gradient(to right, #f05305, #c68721);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container .xoContainer .cell:hover,
+button:hover {
+    transform: scale(1.1);
+    opacity: 0.8;
+}
+
+.container .xoContainer .cell:active,
+button:active {
+    transform: scale(0.9);
+    opacity: 0.6;
+}
+
+.container .xoContainer {
+    #cell-no1 {
+        border-top-left-radius: 10px;
+    }
+    
+    #cell-no3 {
+        border-top-right-radius: 10px;
+    }
+
+    #cell-no7 {
+        border-bottom-left-radius: 10px;
+    }
+
+    #cell-no9 {
+        border-bottom-right-radius: 10px;
+    }
+    
+    #cell-no1, #cell-no2, #cell-no4, #cell-no5, #cell-no7, #cell-no8 {
+        border-right: 9px solid #FFF;
+    }
+
+    #cell-no2, #cell-no3, #cell-no5, #cell-no6, #cell-no8, #cell-no9 {
+        border-left: 9px solid #FFF;
+    }
+    
+    #cell-no1, #cell-no2, #cell-no3, #cell-no4, #cell-no5, #cell-no6 {
+        border-bottom: 9px solid #FFF;
+    }
+    
+    #cell-no4, #cell-no5, #cell-no6, #cell-no7, #cell-no8, #cell-no9 {
+        border-top: 9px solid #FFF;
+    }
+}
+
+.container .xoContainer .cell i {
+    background: linear-gradient(to right,  #141e30, #243b55);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 80px;
+}
+
+.container .players {
+    display: flex;
+    justify-content: space-between;
+    width: 300px;
+    margin-top: 25px;
+}
+
+.container .players .player1,
+.container .players .player2 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: linear-gradient(to right, #f05305, #c68721);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+button {
+    padding: 10px 20px;
+    background: linear-gradient(to right, #f05305, #c68721);
+    border-radius: 15px;
+}
+
+button:hover {
+    cursor: pointer;
+}
+
+.winning-cell {
+    background: linear-gradient(to right, #4CAF50, #8BC34A) !important;
+}
+
+.game-message {
+    color: #FFF;
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+.game-message .message {
+    background: linear-gradient(to right, #141e30, #243b55);
+    padding: 30px;
+    border-radius: 15px;
+}
+
+.game-message .message button {
+    margin-top: 20px;
+    padding: 10px 20px;
+    cursor: pointer;
+    color: #FFF;
+}
+
+@media (max-width: 340px) {
+    .select-player .selection {
+        padding: 20px;
+    }
+    
+    .select-player .selection h2 {
+        font-size: 20px;
+    }
+    
+    .select-player .selection .options {
+        gap: 15px;
+    }
+    
+    .select-player .selection .option {
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(to right, #f05305, #c68721);
+        border-radius: 10px;
+    }
+    
+    .select-player .selection .option i {
+        font-size: 35px;
+    }
+    
+    .container h1 {
+        font-size: 35px;
+        margin-bottom: 10px;
+    }
+    
+    .container .xoContainer .cell {
+        width: 75px;
+        height: 75px;
+    }
+    
+    
+    .container .xoContainer {
+        #cell-no1 {
+            border-top-left-radius: 10px;
+        }
+    
+        #cell-no3 {
+            border-top-right-radius: 10px;
+        }
+        
+        #cell-no7 {
+            border-bottom-left-radius: 10px;
+        }
+    
+        #cell-no9 {
+            border-bottom-right-radius: 10px;
+        }
+        
+        #cell-no1, #cell-no2, #cell-no4, #cell-no5, #cell-no7, #cell-no8 {
+            border-right: 4px solid #FFF;
+        }
+        
+        #cell-no2, #cell-no3, #cell-no5, #cell-no6, #cell-no8, #cell-no9 {
+            border-left: 4px solid #FFF;
+        }
+        
+        #cell-no1, #cell-no2, #cell-no3, #cell-no4, #cell-no5, #cell-no6 {
+            border-bottom: 4px solid #FFF;
+        }
+    
+        #cell-no4, #cell-no5, #cell-no6, #cell-no7, #cell-no8, #cell-no9 {
+            border-top: 4px solid #FFF;
+        }
+    }
+
+    .container .xoContainer .cell i {
+        font-size: 65px;
+    }
+    
+    .container .players {
+        width: 225px;
+    }
+    
+    .container .players .player1,
+    .container .players .player2 {
+        font-size: 16px;
+    }    
+
+    button {
+        padding: 5px 10px;
+    }
+}
+
+@media (max-width: 260px) {
+    .select-player .selection {
+        padding: 10px;
+    }
+    
+    .select-player .selection h2 {
+        font-size: 15px;
+    }
+    
+    .select-player .selection .options {
+        gap: 15px;
+    }
+    
+    .select-player .selection .option {
+        width: 40px;
+        height: 40px;
+        background: linear-gradient(to right, #f05305, #c68721);
+        border-radius: 10px;
+    }
+    
+    .select-player .selection .option i {
+        font-size: 25px;
+    }
+
+    .container .xoContainer {
+        gap: 5px;
+    }
+    
+    .container .xoContainer .cell {
+        width: 50px;
+        height: 50px;
+    }
+    
+    
+    .container .xoContainer {
+        #cell-no1 {
+            border-top-left-radius: 10px;
+        }
+    
+        #cell-no3 {
+            border-top-right-radius: 10px;
+        }
+    
+        #cell-no7 {
+            border-bottom-left-radius: 10px;
+        }
+    
+        #cell-no9 {
+            border-bottom-right-radius: 10px;
+        }
+    }
+    
+    .container .xoContainer .cell i {
+        font-size: 40px;
+    }
+    
+    .container .players {
+        width: 150px;
+    }
+    
+    .container .players .player1,
+    .container .players .player2 {
+        font-size: 16px;
+    }
+
+    button {
+        padding: 7px 7px;
+        font-size: 12px;
+    }
+}
